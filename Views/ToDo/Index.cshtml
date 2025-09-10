@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="card centered-card">
+    <h1>Welcome to your ToDo List</h1>
+    <p>Let's get started. What's your name?</p>
+
+    <!-- Form to submit the user's name -->
+    <form asp-action="Index" method="post" class="form-container">
+        <input type="text" name="userName" class="form-input" placeholder="Enter your name here" autofocus />
+        <button type="submit" class="btn btn-primary">Continue</button>
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="error-text">@ViewBag.Error</p>
+    }
+</div>
+

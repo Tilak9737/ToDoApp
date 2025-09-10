@@ -1,0 +1,213 @@
+/* General Body & Root Styling */
+:root {
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --background-color: #f4f7f6;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --subtle-text-color: #777;
+    --border-color: #e0e0e0;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --favorite-color: #ffc107;
+    --error-color: #d9534f;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    background-image: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+/* Card Styling */
+.card {
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px var(--shadow-color);
+    padding: 30px 40px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+    .card h1 {
+        margin-top: 0;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .card h2 {
+        font-weight: 600;
+        margin-top: 0;
+    }
+
+    .card p {
+        color: var(--subtle-text-color);
+        font-size: 1.1em;
+        margin-bottom: 25px;
+    }
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+/* Form Styling */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+    }
+
+/* Button Styling */
+.btn {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #eee;
+    color: var(--text-color);
+}
+
+/* Menu Options */
+.menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* To-Do List Styling */
+.list-card {
+    text-align: left;
+}
+
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s;
+}
+
+    .todo-item:last-child {
+        border-bottom: none;
+    }
+
+    .todo-item:hover {
+        background-color: #f9f9f9;
+    }
+
+.todo-description {
+    font-size: 1.1em;
+}
+
+/* Favorite Item Styling */
+.todo-item.favorite .todo-description {
+    font-weight: 600;
+}
+
+.todo-item .star {
+    font-size: 1.5em;
+    color: var(--subtle-text-color);
+    transition: color 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+
+.todo-item .action-btn:hover .star {
+    transform: scale(1.2);
+}
+
+.todo-item.favorite .star,
+.todo-item .action-btn:hover .star {
+    color: var(--favorite-color);
+}
+
+
+/* Utility & Helper Classes */
+.back-link {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--subtle-text-color);
+}
+
+.error-text {
+    color: var(--error-color);
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

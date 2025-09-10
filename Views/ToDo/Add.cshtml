@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Add a New Task";
+}
+
+<div class="card form-card">
+    <div class="card-header">
+        <h2>Add a New Task</h2>
+        <a asp-action="Main" class="back-link">&larr; Back to Menu</a>
+    </div>
+
+    <!-- Form to add a new task -->
+    <form asp-action="Add" method="post" class="form-container">
+        <input type="text" name="description" class="form-input" placeholder="e.g., Buy groceries" autofocus />
+        <button type="submit" class="btn btn-primary">Add Task</button>
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="error-text">@ViewBag.Error</p>
+    }
+</div>
+

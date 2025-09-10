@@ -1,0 +1,40 @@
+﻿@model List<ToDoItem>
+@{
+    ViewData["Title"] = "Favorite Tasks";
+}
+
+<div class="card list-card">
+    <div class="card-header">
+        <h2>Favorite Tasks</h2>
+        <a asp-action="Main" class="back-link">&larr; Back to Menu</a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <ul class="todo-list">
+            @foreach (var item in Model)
+            {
+                <!-- Favorite items always have the 'favorite' class -->
+                <li class="todo-item favorite">
+                    <span class="todo-description">@item.Description</span>
+                    <div class="todo-actions">
+                        <!-- Link to toggle the favorite status -->
+                        <a asp-action="ToggleFavorite" asp-route-id="@item.Id" class="action-btn">
+                            <span class="star">★</span>
+                        </a>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="empty-state">You haven't marked any tasks as favorite yet.</p>
+    }
+</div>
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}

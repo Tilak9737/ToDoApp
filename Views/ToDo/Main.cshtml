@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Main Menu";
+}
+
+<div class="card centered-card">
+    <h1>Hello, @ViewBag.UserName!</h1>
+    <p>What would you like to do?</p>
+
+    <!-- Navigation links to other pages -->
+    <div class="menu-options">
+        <a asp-action="Add" class="btn btn-primary">Add New Task</a>
+        <a asp-action="All" class="btn btn-secondary">View All Tasks</a>
+        <a asp-action="Favorites" class="btn btn-secondary">View Favorites</a>
+    </div>
+</div>
+

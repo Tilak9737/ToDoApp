@@ -1,0 +1,35 @@
+﻿@model List<ToDoItem>
+@{
+    ViewData["Title"] = "All Tasks";
+}
+
+<div class="card list-card">
+    <div class="card-header">
+        <h2>All Tasks</h2>
+        <a asp-action="Main" class="back-link">&larr; Back to Menu</a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <ul class="todo-list">
+            @foreach (var item in Model)
+            {
+                // Each list item has a class for 'favorite' status to change its style
+                <li class="todo-item @(item.IsFavorite ? "favorite" : "")">
+                    <span class="todo-description">@item.Description</span>
+                    <div class="todo-actions">
+                        <!-- Link to toggle the favorite status -->
+                        <a asp-action="ToggleFavorite" asp-route-id="@item.Id" class="action-btn">
+                            <span class="star">@(item.IsFavorite ? "★" : "☆")</span>
+                        </a>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="empty-state">No tasks yet. <a asp-action="Add">Add one!</a></p>
+    }
+</div>
+
